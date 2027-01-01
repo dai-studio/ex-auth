@@ -22,13 +22,14 @@ A complete OAuth 2.0 authentication service built with Python and FastAPI. Suppo
 ## Project structure
 
 ```
-auth/
+ex_auth/
 ├── auth.dai            # Workflow blueprint (source of truth)
 ├── main.py             # FastAPI application
 ├── environment.yml     # Conda environment definition
 ├── .env.example        # Environment variable template
 ├── Makefile            # Developer task runner
 ├── Dockerfile          # Container build
+├── LICENSE             # BSD 2-Clause license
 └── tests/
     └── test_routes.py  # E2E route tests
 ```
@@ -45,8 +46,8 @@ auth/
 ### 1. Clone and set up the environment
 
 ```bash
-git clone <repo-url>
-cd auth
+git clone https://github.com/dai-studio/ex_auth.git
+cd ex_auth
 make setup          # creates the 'auth' conda environment
 conda activate auth
 ```
@@ -151,3 +152,9 @@ The workflow starts with a single file — [`auth.dai`](./auth.dai). This is a `
 A DAI Studio workflow loaded this `.dai` file and passed it to an AI coding agent. The agent read the spec and produced the entire codebase — `main.py`, `environment.yml`, `Makefile`, `Dockerfile`, `.env.example`, and `tests/` — with no additional instructions beyond what was encoded in the diagram.
 
 To build your own app this way, visit [dai.studio](https://dai.studio).
+
+---
+
+## License
+
+[BSD 2-Clause](./LICENSE). Copyright (c) 2026, DAI Studio.
