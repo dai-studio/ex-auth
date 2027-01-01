@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dai="https://diagram.app/schema/dai/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" name="Auth" targetNamespace="https://diagram.app/workflow">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dai="https://dai.studio/schema/dai/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" name="Auth" targetNamespace="https://dai.studio/workflow">
   <bpmn:process id="Process_1" name="Auth" isExecutable="false">
     <bpmn:extensionElements>
       <dai:workflowMeta description="Generate a complete authitcation system" defaultModel="gpt-4o" targetLanguage="" targetFramework="" version="">
-        <dai:taskTypeEntry stepType="api-endpoint" description="Defines a REST or GraphQL API endpoint — its method, path, auth, and request/response schemas." />
-        <dai:taskTypeEntry stepType="service" description="An external or internal service — its base URL, auth scheme, and version. Provides the context for API Endpoints that call it and documents service boundaries in a distributed system." />
+        <dai:taskTypeEntry type="dai.types.software.api-endpoint" stepType="api-endpoint" description="Defines a REST or GraphQL API endpoint — its method, path, auth, and request/response schemas." />
+        <dai:taskTypeEntry type="dai.types.software.service" stepType="service" description="An external or internal service — its base URL, auth scheme, and version. Provides the context for API Endpoints that call it and documents service boundaries in a distributed system." />
         <dai:taskTypeEntry stepType="" description="A generic work item or activity in the process flow." />
-        <dai:taskTypeEntry stepType="dependency" description="An external library, package, service, API, or resource the project relies on. Documents the source, version, type, and license for dependency management and compliance." />
-        <dai:taskTypeEntry stepType="rule" description="A constraint, policy, or business rule the AI must respect and enforce throughout the workflow. Scope, priority, and enforcement level determine how strictly it applies." />
-        <dai:taskTypeEntry stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
-        <dai:taskTypeEntry stepType="test" description="A test case or verification condition — documents what is being tested, how to run it, and what constitutes a pass." />
+        <dai:taskTypeEntry type="dai.types.software.dependency" stepType="dependency" description="An external library, package, service, API, or resource the project relies on. Documents the source, version, type, and license for dependency management and compliance." />
+        <dai:taskTypeEntry type="dai.types.ai.rule" stepType="rule" description="A constraint, policy, or business rule the AI must respect and enforce throughout the workflow. Scope, priority, and enforcement level determine how strictly it applies." />
+        <dai:taskTypeEntry type="dai.types.ai.context" stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
+        <dai:taskTypeEntry type="dai.types.software.test" stepType="test" description="A test case or verification condition — documents what is being tested, how to run it, and what constitutes a pass." />
       </dai:workflowMeta>
     </bpmn:extensionElements>
     <bpmn:subProcess id="Activity_1049z3b" name="Service">
       <bpmn:incoming>Flow_0uxo92f</bpmn:incoming>
       <bpmn:outgoing>Flow_0wbxt7r</bpmn:outgoing>
-      <bpmn:task id="Activity_1ckblwe" name="/" dai:stepType="api-endpoint" dai:path="/" service="null">
+      <bpmn:task id="Activity_1ckblwe" name="/" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:path="/" service="null">
         <bpmn:outgoing>Flow_1sl3hzo</bpmn:outgoing>
         <bpmn:outgoing>Flow_0ifttzj</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="Activity_0whvdih" name="Authenticate" dai:stepType="service">
+      <bpmn:task id="Activity_0whvdih" name="Authenticate" dai:type="dai.types.software.service" dai:stepType="service">
         <bpmn:incoming>Flow_1sl3hzo</bpmn:incoming>
         <bpmn:incoming>Flow_07alz05</bpmn:incoming>
         <bpmn:incoming>Flow_05t8xw5</bpmn:incoming>
@@ -31,37 +31,37 @@
         <bpmn:incoming>Flow_1clkzlk</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="Flow_1sl3hzo" sourceRef="Activity_1ckblwe" targetRef="Activity_0whvdih" />
-      <bpmn:task id="Activity_0iplbsh" name="/auth/google/login" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2" service="null">
+      <bpmn:task id="Activity_0iplbsh" name="/auth/google/login" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2" service="null">
         <bpmn:outgoing>Flow_07alz05</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="Flow_07alz05" sourceRef="Activity_0iplbsh" targetRef="Activity_0whvdih" />
-      <bpmn:task id="Activity_0vmtx3o" name="/auth/google/return" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2" service="null">
+      <bpmn:task id="Activity_0vmtx3o" name="/auth/google/return" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2" service="null">
         <bpmn:outgoing>Flow_05t8xw5</bpmn:outgoing>
         <bpmn:outgoing>Flow_00fobtx</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="Flow_05t8xw5" sourceRef="Activity_0vmtx3o" targetRef="Activity_0whvdih" />
-      <bpmn:task id="Activity_0h9xa1m" name="/auth/microsoft/login" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_0h9xa1m" name="/auth/microsoft/login" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_1tqj2t4</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="Activity_0dj2ns2" name="/auth/microsoft/return" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_0dj2ns2" name="/auth/microsoft/return" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_0546yo1</bpmn:outgoing>
         <bpmn:outgoing>Flow_01a7q47</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="Flow_1tqj2t4" sourceRef="Activity_0h9xa1m" targetRef="Activity_0whvdih" />
       <bpmn:sequenceFlow id="Flow_0546yo1" sourceRef="Activity_0dj2ns2" targetRef="Activity_0whvdih" />
-      <bpmn:task id="Activity_055rw71" name="/auth/okta/login" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_055rw71" name="/auth/okta/login" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_0b2lra5</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="Activity_0dgs6ky" name="/auth/okta/return" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_0dgs6ky" name="/auth/okta/return" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_1oj0cgl</bpmn:outgoing>
         <bpmn:outgoing>Flow_0yd3pjg</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="Flow_0b2lra5" sourceRef="Activity_055rw71" targetRef="Activity_0whvdih" />
       <bpmn:sequenceFlow id="Flow_1oj0cgl" sourceRef="Activity_0dgs6ky" targetRef="Activity_0whvdih" />
-      <bpmn:task id="Activity_02aoxnp" name="/auth/github/login" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_02aoxnp" name="/auth/github/login" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Redirect into auth workflow using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_0agwtb6</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="Activity_0ymbvm3" name="/auth/github/return" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_0ymbvm3" name="/auth/github/return" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_1clkzlk</bpmn:outgoing>
         <bpmn:outgoing>Flow_1725edx</bpmn:outgoing>
       </bpmn:task>
@@ -78,7 +78,7 @@
       <bpmn:sequenceFlow id="Flow_01a7q47" sourceRef="Activity_0dj2ns2" targetRef="Activity_1ke8u5b" />
       <bpmn:sequenceFlow id="Flow_0yd3pjg" sourceRef="Activity_0dgs6ky" targetRef="Activity_1ke8u5b" />
       <bpmn:sequenceFlow id="Flow_1725edx" sourceRef="Activity_0ymbvm3" targetRef="Activity_1ke8u5b" />
-      <bpmn:task id="Activity_0bcnlio" name="/auth/logout" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
+      <bpmn:task id="Activity_0bcnlio" name="/auth/logout" dai:type="dai.types.software.api-endpoint" dai:stepType="api-endpoint" dai:notes="Verify auth response using OAuth 2.0" dai:path="/login" dai:authType="oauth2">
         <bpmn:outgoing>Flow_0ly6h6j</bpmn:outgoing>
       </bpmn:task>
       <bpmn:task id="Activity_1lrmwkg" name="Remove Cookie">
@@ -96,24 +96,24 @@
         <bpmn:incoming>Flow_0ifttzj</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="Flow_0ifttzj" sourceRef="Activity_1ckblwe" targetRef="Activity_022n3qa" />
-      <bpmn:task id="Activity_0qyjl71" name="Routes" dai:stepType="test" dai:testType="e2e" dai:testSteps="Validate all routes respond appropriately" expectedResult="null" actualResult="null" />
+      <bpmn:task id="Activity_0qyjl71" name="Routes" dai:type="dai.types.software.test" dai:stepType="test" dai:testType="e2e" dai:testSteps="Validate all routes respond appropriately" expectedResult="null" actualResult="null" />
     </bpmn:subProcess>
     <bpmn:subProcess id="Activity_09s21n6" name="Environment">
       <bpmn:outgoing>Flow_0uxo92f</bpmn:outgoing>
-      <bpmn:task id="Activity_1pgwj4j" name="Conda" dai:stepType="dependency" dai:notes="Use Conda to manage all dependencies with a environment.yml" dai:dependencyType="runtime" />
-      <bpmn:task id="Activity_1tfzjw4" name="Python" dai:stepType="dependency" dai:version="3.14" dai:dependencyType="runtime" />
-      <bpmn:task id="Activity_0lta587" name="Simple" dai:stepType="rule" dai:notes="Keep the system simple and easy to understand and maintain. " />
-      <bpmn:task id="Activity_0kmpyii" name="FastAPI" dai:stepType="dependency" dai:version="0.135.3" dai:dependencyType="runtime" />
-      <bpmn:task id="Activity_0esjvxf" name="Make" dai:stepType="dependency" dai:notes="Provide a set of tools to manage this service. Cover environment setup, start the server, and tests" dai:dependencyType="dev" />
-      <bpmn:task id="Activity_1e10m69" name="12-factor" dai:stepType="rule" dai:notes="Use the methods in 12-factor applications. Especially regarding environment variables." />
-      <bpmn:task id="Activity_1r7jf3b" name="black" dai:stepType="dependency" dai:dependencyType="dev" dai:purpose="Format all code with black" />
-      <bpmn:task id="Activity_0trcf9z" name="Minimalistic" dai:stepType="rule" dai:notes="Keep the system minimal and limit dependencies. Feel free to write libraries as needed." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
+      <bpmn:task id="Activity_1pgwj4j" name="Conda" dai:type="dai.types.software.dependency" dai:stepType="dependency" dai:notes="Use Conda to manage all dependencies with a environment.yml" dai:dependencyType="runtime" />
+      <bpmn:task id="Activity_1tfzjw4" name="Python" dai:type="dai.types.software.dependency" dai:stepType="dependency" dai:version="3.14" dai:dependencyType="runtime" />
+      <bpmn:task id="Activity_0lta587" name="Simple" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Keep the system simple and easy to understand and maintain. " />
+      <bpmn:task id="Activity_0kmpyii" name="FastAPI" dai:type="dai.types.software.dependency" dai:stepType="dependency" dai:version="0.135.3" dai:dependencyType="runtime" />
+      <bpmn:task id="Activity_0esjvxf" name="Make" dai:type="dai.types.software.dependency" dai:stepType="dependency" dai:notes="Provide a set of tools to manage this service. Cover environment setup, start the server, and tests" dai:dependencyType="dev" />
+      <bpmn:task id="Activity_1e10m69" name="12-factor" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Use the methods in 12-factor applications. Especially regarding environment variables." />
+      <bpmn:task id="Activity_1r7jf3b" name="black" dai:type="dai.types.software.dependency" dai:stepType="dependency" dai:dependencyType="dev" dai:purpose="Format all code with black" />
+      <bpmn:task id="Activity_0trcf9z" name="Minimalistic" dai:type="dai.types.ai.rule" dai:stepType="rule" dai:notes="Keep the system minimal and limit dependencies. Feel free to write libraries as needed." dai:scope="global" dai:rulePriority="high" dai:enforcement="hard" />
     </bpmn:subProcess>
     <bpmn:sequenceFlow id="Flow_0uxo92f" sourceRef="Activity_09s21n6" targetRef="Activity_1049z3b" />
     <bpmn:subProcess id="Activity_19boexl" name="CI/CD">
       <bpmn:incoming>Flow_0wbxt7r</bpmn:incoming>
-      <bpmn:task id="Activity_1dx74pj" name="Build" dai:stepType="context" dai:format="text" dai:scope="local" dai:content="Build a docker container locally" />
-      <bpmn:task id="Activity_0nl2shg" name="Docker" dai:stepType="dependency" />
+      <bpmn:task id="Activity_1dx74pj" name="Build" dai:type="dai.types.ai.context" dai:stepType="context" dai:format="text" dai:scope="local" dai:content="Build a docker container locally" />
+      <bpmn:task id="Activity_0nl2shg" name="Docker" dai:type="dai.types.software.dependency" dai:stepType="dependency" />
     </bpmn:subProcess>
     <bpmn:sequenceFlow id="Flow_0wbxt7r" sourceRef="Activity_1049z3b" targetRef="Activity_19boexl" />
   </bpmn:process>
